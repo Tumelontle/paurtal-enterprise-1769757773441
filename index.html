@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paurtal Enterprise | Premium Food & Hospitality</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            /* Derived from Logo Visuals: Sophisticated Gold, Deep Charcoal, and Ivory */
+            --primary: #D4AF37;
+            --primary-rgb: 212, 175, 55;
+            --secondary: #1A1A1A;
+            --accent: #C5A028;
+            --text-dark: #121212;
+            --text-light: #F9F7F2;
+            --bg-light: #FFFFFF;
+            --bg-alt: #F9F7F2;
+            --glass: rgba(255, 255, 255, 0.03);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        section {
+            padding: 140px 10%;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 15px 10%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            height: 50px;
+            transition: var(--transition);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- HERO --- */
+        #hero {
+            height: 100vh;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://lctfrkkrdewtigzdupcw.supabase.co/storage/v1/object/public/logos/website-images/MTN-2026-0005-hero-1769757526351.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 30px rgba(var(--primary-rgb), 0.4);
+            animation: fadeInUp 1s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(var(--primary-rgb), 0.6);
+            background: transparent;
+            color: var(--primary);
+        }
+
+        /* --- ABOUT --- */
+        #about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            background: var(--bg-light);
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 1s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .about-text h2 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        /* --- SERVICES --- */
+        #services {
+            background: var(--bg-alt);
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+            text-align: left;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.1);
+        }
+
+        .service-img {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+
+        .service-info {
+            padding: 40px;
+        }
+
+        .service-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        /* --- STATS --- */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            background: var(--secondary);
+            padding: 80px 10%;
+            color: white;
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* --- TESTIMONIALS --- */
+        #testimonials {
+            background: var(--bg-light);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            padding: 45px;
+            border-radius: 20px;
+            background: var(--bg-alt);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .stars {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .user-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        /* --- CTA --- */
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary) 0%, #333 100%);
+            padding: 100px 10%;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+        }
+
+        /* --- CONTACT --- */
+        #contact {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 100px;
+        }
+
+        .contact-details h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .contact-form .full {
+            grid-column: span 2;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 20px;
+            background: var(--bg-alt);
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .submit-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 8px;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 80px 10% 40px;
+            background: #0a0a0a;
+            color: white;
+            text-align: center;
+        }
+
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 40px;
+            filter: brightness(0) invert(1);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .copyright {
+            opacity: 0.4;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 40px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            #about, #contact {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .services-grid, .testimonial-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .services-grid, .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            section {
+                padding: 80px 5%;
+            }
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+            .contact-form .full {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <img src="https://lctfrkkrdewtigzdupcw.supabase.co/storage/v1/object/public/logos/3147c369-933d-4724-90fd-645694d939b8/3.png" alt="Paurtal Enterprise" class="logo">
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-content">
+            <p>Est. 2014 | Hospitality Redefined</p>
+            <h1>Exquisite Culinary Mastery</h1>
+            <a href="#services" class="btn">Explore Our Services</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-image">
+            <img src="https://lctfrkkrdewtigzdupcw.supabase.co/storage/v1/object/public/logos/website-images/MTN-2026-0005-about-1769757526351.png" alt="Chef at work">
+        </div>
+        <div class="about-text">
+            <span class="section-tag">Since 2014</span>
+            <h2>The Art of Exceptional Service</h2>
+            <p>Paurtal Enterprise stands at the intersection of culinary innovation and traditional hospitality. We don't just provide food; we craft experiences that linger on the palate and in the memory.</p>
+            <p>With a foundation built on sourcing only the finest ingredients and employing master artisans of the craft, we have become the gold standard for luxury hospitality and catering services.</p>
+            <a href="#contact" style="color: var(--primary); text-decoration: none; font-weight: 700; letter-spacing: 1px;">LEARN MORE &rarr;</a>
+        </div>
+    </section>
+
+    <div class="stats-container">
+        <div class="stat-item">
+            <h2>12k+</h2>
+            <p>Events Hosted</p>
+        </div>
+        <div class="stat-item">
+            <h2>45</h2>
+            <p>Master Chefs</p>
+        </div>
+        <div class="stat-item">
+            <h2>10</h2>
+            <p>Years of Excellence</p>
+        </div>
+        <div class="stat-item">
+            <h2>99%</h2>
+            <p>Client Satisfaction</p>
+        </div>
+    </div>
+
+    <section id="services">
+        <div class="container">
+            <span class="section-tag">Our Expertise</span>
+            <h2 style="font-size: 3.5rem; margin-bottom: 50px;">Bespoke Solutions</h2>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://lctfrkkrdewtigzdupcw.supabase.co/storage/v1/object/public/logos/website-images/MTN-2026-0005-service-1-1769757526351.png" alt="Gourmet Catering">
+                    </div>
+                    <div class="service-info">
+                        <h3>Gourmet Catering</h3>
+                        <p>From intimate galas to grand corporate summits, our catering brings Michelin-star quality to your table.</p>
+                    </div>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://lctfrkkrdewtigzdupcw.supabase.co/storage/v1/object/public/logos/website-images/MTN-2026-0005-service-2-1769757526351.png" alt="Hospitality Consulting">
+                    </div>
+                    <div class="service-info">
+                        <h3>Hospitality Management</h3>
+                        <p>Optimizing operational excellence for high-end resorts and boutique hotels globally.</p>
+                    </div>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://lctfrkkrdewtigzdupcw.supabase.co/storage/v1/object/public/logos/website-images/MTN-2026-0005-service-3-1769757526351.png" alt="Event Planning">
+                    </div>
+                    <div class="service-info">
+                        <h3>Event Architecture</h3>
+                        <p>Immersive event design that transforms spaces into breathtaking sensory journeys.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <span class="section-tag">Reviews</span>
+            <h2 style="font-size: 3.5rem; margin-bottom: 50px; text-align: center;">What Our Patrons Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Paurtal Enterprise handled our corporate retreat with such grace. The food was absolutely world-class."</p>
+                    <div class="user-info">
+                        <img src="https://ui-avatars.com/api/?name=James+Wilson&background=D4AF37&color=fff" alt="James Wilson">
+                        <div>
+                            <strong>James Wilson</strong>
+                            <br><small>CEO, Global Tech</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"The attention to detail in their hospitality management is unparalleled. They truly understand luxury."</p>
+                    <div class="user-info">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=D4AF37&color=fff" alt="Sarah Chen">
+                        <div>
+                            <strong>Sarah Chen</strong>
+                            <br><small>Director, Azure Resorts</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"An unforgettable wedding experience. Every dish was a piece of art. Highly recommended!"</p>
+                    <div class="user-info">
+                        <img src="https://ui-avatars.com/api/?name=Elena+Rodriguez&background=D4AF37&color=fff" alt="Elena Rodriguez">
+                        <div>
+                            <strong>Elena Rodriguez</strong>
+                            <br><small>Private Client</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-section">
+        <h2>Ready to Elevate Your Experience?</h2>
+        <p style="margin-bottom: 40px; opacity: 0.8; letter-spacing: 1px;">Let us bring the Paurtal touch to your next venture.</p>
+        <a href="#contact" class="btn">Get in Touch</a>
+    </div>
+
+    <section id="contact">
+        <div class="contact-details">
+            <span class="section-tag">Contact Us</span>
+            <h2>Let's Create Something Remarkable</h2>
+            <p style="margin-bottom: 30px;">Reach out today for a bespoke consultation. Our team is ready to assist you with any inquiries.</p>
+            <p><strong>HQ:</strong> 102 Luxury Way, Culinary District</p>
+            <p><strong>Phone:</strong> +1 (800) PAURTAL</p>
+            <p><strong>Email:</strong> excellence@paurtal.com</p>
+        </div>
+        <form class="contact-form">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <div class="full">
+                <select style="width: 100%; padding: 20px; background: var(--bg-alt); border: 1px solid rgba(0,0,0,0.1); border-radius: 8px;">
+                    <option>Select Service</option>
+                    <option>Catering</option>
+                    <option>Hospitality Management</option>
+                    <option>Events</option>
+                </select>
+            </div>
+            <textarea placeholder="Tell us about your project" rows="5" class="full" required></textarea>
+            <button type="submit" class="submit-btn full">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <img src="https://lctfrkkrdewtigzdupcw.supabase.co/storage/v1/object/public/logos/3147c369-933d-4724-90fd-645694d939b8/3.png" alt="Paurtal Enterprise" class="footer-logo">
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Twitter</a>
+            <a href="#">Facebook</a>
+        </div>
+        <p class="copyright">
+            &copy; 2024 Paurtal Enterprise. All Rights Reserved. Crafted for Excellence.
+        </p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
